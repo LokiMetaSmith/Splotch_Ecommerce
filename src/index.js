@@ -2453,6 +2453,14 @@ function initPromoCodeHandler() {
       applyBtn.click();
     }
   });
+
+  const notesInput = document.getElementById("checkout-order-notes");
+  const notesCount = document.getElementById("checkout-order-notes-count");
+  if (notesInput && notesCount) {
+    notesInput.addEventListener("input", () => {
+      notesCount.textContent = `${notesInput.value.length} / 1000`;
+    });
+  }
 }
 
 function updateSubmitBtnState() {
@@ -3231,6 +3239,8 @@ async function handlePaymentFormSubmit(event) {
       touchUpPreference:
         document.querySelector('input[name="touchup-preference"]:checked')?.value ||
         "print_as_is",
+      notes:
+        document.getElementById("checkout-order-notes")?.value.trim() || null,
     };
     if (cutLinePath) {
       orderDetails.cutLinePath = cutLinePath;

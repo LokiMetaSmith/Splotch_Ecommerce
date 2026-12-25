@@ -3073,6 +3073,12 @@ async function startServer(
             }
             return true;
           }),
+        body("orderDetails.notes")
+          .optional({ nullable: true, checkFalsy: true })
+          .isString()
+          .trim()
+          .isLength({ max: 1000 })
+          .withMessage("Order notes must be a string up to 1000 characters"),
         body("orderDetails.cutLinePath")
           .optional({ nullable: true })
           .isString()
@@ -3329,6 +3335,10 @@ async function startServer(
             standbyBidCents: typeof orderDetails.standbyBidCents === "number" ? orderDetails.standbyBidCents : null,
             promoCode: typeof orderDetails.promoCode === "string" ? orderDetails.promoCode.trim() : null,
             touchUpPreference: orderDetails.touchUpPreference === "needs_touchup" ? "needs_touchup" : "print_as_is",
+            notes:
+              typeof orderDetails.notes === "string" && orderDetails.notes.trim()
+                ? orderDetails.notes.trim()
+                : null,
           };
 
           // --- Product / Creator Payout Logic ---
